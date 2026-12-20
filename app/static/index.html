@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Pedidos</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>🛒 Sistema de Pedidos</h1>
+      <p>Mini e-commerce em FastAPI — catálogo, carrinho e pedidos.</p>
+    </div>
+    <div id="session-box">
+      <span id="session-label">Visitante</span>
+      <button id="logout-btn" class="ghost" hidden>Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="card" id="auth-card">
+      <div class="tabs">
+        <button id="tab-login" class="tab active" type="button">Entrar</button>
+        <button id="tab-register" class="tab" type="button">Criar conta</button>
+      </div>
+      <form id="auth-form">
+        <label id="name-field" hidden>Nome
+          <input id="auth-name" autocomplete="name" maxlength="120">
+        </label>
+        <label>E-mail
+          <input id="auth-email" type="email" required autocomplete="email">
+        </label>
+        <label>Senha
+          <input id="auth-password" type="password" required minlength="8" autocomplete="current-password">
+        </label>
+        <button class="primary" type="submit" id="auth-submit">Entrar</button>
+        <p class="hint">Entre para comprar, acompanhar pedidos e vender produtos.</p>
+      </form>
+    </section>
+
+    <section class="card wide">
+      <div class="row between">
+        <h2>Catálogo</h2>
+        <div class="row">
+          <input id="search" type="search" placeholder="Buscar produto...">
+          <input id="category-filter" type="text" placeholder="Categoria">
+          <button id="search-btn" type="button">Buscar</button>
+        </div>
+      </div>
+      <div id="catalog" class="grid"></div>
+      <p id="catalog-empty" class="hint" hidden>Nenhum produto encontrado. Cadastre o primeiro abaixo (precisa estar logado).</p>
+    </section>
+
+    <aside class="card" id="cart-card">
+      <h2>Carrinho</h2>
+      <div id="cart-items"></div>
+      <p class="row between total"><span>Total</span><strong id="cart-total">R$ 0,00</strong></p>
+      <button id="checkout-btn" class="primary" type="button">Finalizar pedido</button>
+      <p class="hint">O estoque é baixado na hora da confirmação.</p>
+    </aside>
+
+    <section class="card wide" id="orders-card" hidden>
+      <div class="row between">
+        <h2>Meus pedidos</h2>
+        <button id="refresh-orders" type="button" class="ghost">Atualizar</button>
+      </div>
+      <div id="orders"></div>
+    </section>
+
+    <section class="card wide" id="sell-card" hidden>
+      <h2>Vender um produto</h2>
+      <form id="product-form" class="form-grid">
+        <label>Nome <input id="p-name" required minlength="2" maxlength="160"></label>
+        <label>Categoria <input id="p-category" required maxlength="40" placeholder="eletrônicos"></label>
+        <label>Preço (R$) <input id="p-price" required type="number" min="0.01" step="0.01"></label>
+        <label>Estoque <input id="p-stock" required type="number" min="0" step="1" value="1"></label>
+        <label class="span2">Descrição <input id="p-description" maxlength="1000"></label>
+        <button class="primary" type="submit">Cadastrar produto</button>
+      </form>
+      <h3>Meus produtos</h3>
+      <div id="my-products"></div>
+    </section>
+  </main>
+
+  <p id="toast" role="status" aria-live="polite"></p>
+  <script src="/static/app.js"></script>
+</body>
+</html>
